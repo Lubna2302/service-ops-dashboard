@@ -1,0 +1,13 @@
+{
+  "name": "service-ops-dashboard",
+  "private": true,
+  "type": "module",
+  "description": "Morning view of eight services, for an operations lead with ten minutes.",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

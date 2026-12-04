@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Morning view</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">Operations</p>
+      <h1>Morning view</h1>
+    </div>
+    <p id="meta" class="meta">Loading the last 30 days…</p>
+  </header>
+
+  <main>
+    <section id="insight" class="insight" aria-live="polite"></section>
+    <section id="kpis" class="kpis" aria-label="Decision numbers"></section>
+
+    <form id="filters" class="filters">
+      <div id="chips" class="chips" role="group" aria-label="Service"></div>
+      <div class="controls">
+        <label>From <input id="from" name="from" type="date"></label>
+        <label>To <input id="to" name="to" type="date"></label>
+        <label class="search">Search <input id="q" name="q" type="search" placeholder="Service name" autocomplete="off"></label>
+        <button id="reset" type="button">Full range</button>
+      </div>
+    </form>
+    <p id="caption" class="caption"></p>
+
+    <section id="charts" class="charts" aria-label="Daily trend"></section>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>By day</th>
+            <th class="num">Requests</th>
+            <th class="num">Error rate in range</th>
+            <th class="num">Recent vs prior</th>
+            <th class="num">p95 in range</th>
+            <th class="num">Recent vs prior</th>
+            <th class="num">Spend</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p id="method" class="caption"></p>
+
+    <details class="notes">
+      <summary>What was rough in the file</summary>
+      <ul id="notes"></ul>
+    </details>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
