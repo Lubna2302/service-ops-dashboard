@@ -8,6 +8,8 @@ npm start
 
 Then open http://localhost:3000. That is the only command, and it does not install anything. Node 20 or newer. The usage file is in `data/`, so the app runs offline.
 
+The same page is public at https://lubna2302.github.io/service-ops-dashboard/ . On that host there is no server, so the page runs the same `buildDashboard` function in the browser.
+
 ```bash
 npm test
 ```

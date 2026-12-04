@@ -1,3 +1,5 @@
+import { buildDashboard } from "./src/metrics.js";
+
 const insightEl = document.getElementById("insight");
 const kpisEl = document.getElementById("kpis");
 const chipsEl = document.getElementById("chips");
@@ -12,6 +14,7 @@ const toEl = document.getElementById("to");
 const qEl = document.getElementById("q");
 const state = { service: "", from: "", to: "", q: "" };
 let bounds = null;
+let rawCache = null;
 
 function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
@@ -50,9 +53,23 @@ async function load() {
   if (state.from) params.set("from", state.from);
   if (state.to) params.set("to", state.to);
   if (state.q) params.set("q", state.q);
-  const response = await fetch(`/api/dashboard?${params.toString()}`);
-  if (!response.ok) throw new Error("The dashboard API did not answer");
-  render(await response.json());
+  const query = params.toString();
+  const apiUrl = new URL(query ? `api/dashboard?${query}` : "api/dashboard", document.baseURI);
+  try {
+    const response = await fetch(apiUrl);
+    if (!response.ok) throw new Error("no api");
+    render(await response.json());
+    return;
+  } catch {
+    // GitHub Pages has no API. The same function the server uses runs here.
+  }
+  if (!rawCache) {
+    const dataUrl = new URL("data/service-usage.json", document.baseURI);
+    const response = await fetch(dataUrl);
+    if (!response.ok) throw new Error("no data");
+    rawCache = await response.json();
+  }
+  render(buildDashboard(rawCache, state));
 }
 
 function render(data) {
@@ -238,7 +255,7 @@ document.body.addEventListener("click", (event) => {
 
 function showError() {
   insightEl.className = "insight";
-  insightEl.innerHTML = "<h2>The page could not load the numbers</h2><p>The API did not answer. If you just started it, reload.</p>";
+  insightEl.innerHTML = "<h2>The page could not load the numbers</h2><p>Reload the page. If you are running it yourself, start it with npm start.</p>";
 }
 
 load().catch(showError);

@@ -10,10 +10,13 @@ const raw = JSON.parse(fs.readFileSync(path.join(root, "data", "service-usage.js
 const cleaned = cleanUsage(raw);
 
 const files = {
-  "/": { name: "index.html", type: "text/html; charset=utf-8" },
-  "/index.html": { name: "index.html", type: "text/html; charset=utf-8" },
-  "/app.js": { name: "app.js", type: "text/javascript; charset=utf-8" },
-  "/styles.css": { name: "styles.css", type: "text/css; charset=utf-8" },
+  "/": { file: path.join("public", "index.html"), type: "text/html; charset=utf-8" },
+  "/index.html": { file: path.join("public", "index.html"), type: "text/html; charset=utf-8" },
+  "/app.js": { file: path.join("public", "app.js"), type: "text/javascript; charset=utf-8" },
+  "/styles.css": { file: path.join("public", "styles.css"), type: "text/css; charset=utf-8" },
+  "/src/metrics.js": { file: path.join("src", "metrics.js"), type: "text/javascript; charset=utf-8" },
+  "/src/clean.js": { file: path.join("src", "clean.js"), type: "text/javascript; charset=utf-8" },
+  "/data/service-usage.json": { file: path.join("data", "service-usage.json"), type: "application/json; charset=utf-8" },
 };
 
 export function createServer() {
@@ -44,7 +47,7 @@ export function createServer() {
       "content-type": asset.type,
       "cache-control": "no-store",
     });
-    res.end(fs.readFileSync(path.join(root, "public", asset.name)));
+    res.end(fs.readFileSync(path.join(root, asset.file)));
   });
 }
 
